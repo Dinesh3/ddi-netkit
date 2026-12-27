@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+dnspython>=2.7.0
+httpx[http2]
+cryptography>=42
+python-dotenv
