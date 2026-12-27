@@ -11,8 +11,7 @@ const TABS = [
   { name: 'SSL check', icon: '04' },
   { name: 'IP calculator', icon: '05' },
   { name: 'Diagnostics', icon: '06' },
-  { name: 'Monitoring', icon: '07' },
-  { name: 'History', icon: '08' }
+  { name: 'Monitoring', icon: '07' }
 ]
 
 const TOOL_COPY = [
@@ -181,44 +180,6 @@ function Monitors() {
   </>
 }
 
-function History() {
-  const [scans, setScans] = useState([])
-  const [error, setError] = useState('')
-  const [copied, setCopied] = useState('')
-
-  useEffect(() => {
-    api('/api/history?limit=100').then(setScans).catch(err => setError(err.message))
-  }, [])
-
-  async function copyReport(id) {
-    try {
-      await navigator.clipboard.writeText(`${window.location.origin}/api/reports/${encodeURIComponent(id)}`)
-      setCopied(id)
-    } catch {
-      setError('Could not copy the report link. Open the report to copy its URL.')
-    }
-  }
-
-  return <>
-    <div className="section-intro">
-      <h2>Recent scans</h2>
-      <p>Lookups and report links stay available until the backend restarts. Reports are read-only and shareable.</p>
-    </div>
-    {error && <p className="bad">{error}</p>}
-    <section className="data-panel">
-      {scans.length === 0 ? <p className="empty-state">Your completed lookups and diagnostics will appear here.</p> : scans.map(scan =>
-        <article className="history-row" key={scan.id}>
-          <div><strong>{scan.kind}</strong><p>{scan.target}</p><time>{new Date(scan.created_at).toLocaleString()}</time></div>
-          <div className="history-actions">
-            <a href={`/api/reports/${encodeURIComponent(scan.id)}`} target="_blank" rel="noreferrer">Open report</a>
-            <button className="button-quiet" onClick={() => copyReport(scan.id)}>{copied === scan.id ? 'Copied' : 'Copy link'}</button>
-          </div>
-        </article>
-      )}
-    </section>
-  </>
-}
-
 function ApiKeySettings({ onSave }) {
   const [open, setOpen] = useState(false)
   const [value, setValue] = useState(() => sessionStorage.getItem('netkit-api-key') || '')
@@ -360,7 +321,7 @@ function App() {
         </div>
       </header>
       <section className="workspace">
-        {tab === 0 ? <DomainReport meta={meta} /> : tab === 5 ? <Diagnostics /> : tab === 6 ? <Monitors /> : tab === 7 ? <History /> : <Tool key={tab} tab={tab} meta={meta} />}
+        {tab === 0 ? <DomainReport meta={meta} /> : tab === 5 ? <Diagnostics /> : tab === 6 ? <Monitors /> : <Tool key={tab} tab={tab} meta={meta} />}
       </section>
     </main>
   </div>

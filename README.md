@@ -9,7 +9,7 @@ DNS and network diagnostics. React frontend, FastAPI backend.
 - Dangling CNAME, blocklists, IP/ASN info, SMTP STARTTLS, HTTP headers, RDAP
 - DoH comparison across Google, Cloudflare, Quad9, and OpenDNS
 - Scheduled DNS, DNSSEC, SSL, and website uptime monitors with in-app change alerts
-- In-memory scan history and shareable, read-only JSON reports
+- Shareable, read-only JSON reports
 - Snapshot compare (stored in your browser), print to PDF
 - Rate limit, optional API key, health check, Docker
 
