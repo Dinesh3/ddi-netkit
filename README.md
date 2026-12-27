@@ -30,7 +30,7 @@ Set `BACKEND_URL` to use another backend, for example:
 1. Create a Vercel project for this repository and connect it to your Vercel account.
 2. Add these GitHub repository secrets under **Settings → Secrets and variables → Actions**:
    `VERCEL_TOKEN`, `VERCEL_ORG_ID`, and `VERCEL_PROJECT_ID`. Get the IDs from `.vercel/project.json` after running `vercel link` locally.
-3. Push to `main` or manually run the **Deploy to Vercel** workflow. It builds the frontend and deploys the FastAPI app.
+3. Push to `main` or manually run the **Deploy to Vercel** workflow. Vercel builds the frontend and FastAPI backend as services in one project.
 4. Set any application environment variables (such as `API_KEY`) in the Vercel project settings.
 
 Vercel runs the API as a serverless function. In-memory scan history, monitors, and alerts are temporary, and scheduled monitors are not reliable in serverless environments; use a persistent store and external scheduler for those features.
